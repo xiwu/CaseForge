@@ -1,0 +1,115 @@
+version: "3.8"
+
+services:
+  zookeeper:
+    image: registry.redhat.io/amq-streams/kafka-39-rhel9:latest
+    # For upstream: confluentinc/cp-zookeeper:7.7.0 or apache/kafka:3.9.0
+    container_name: zookeeper
+    hostname: zookeeper
+    command: >
+      sh -c "bin/zookeeper-server-start.sh config/zookeeper.properties"
+    environment:
+      KAFKA_ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+    networks:
+      - kafka-net
+
+  broker1:
+    image: registry.redhat.io/amq-streams/kafka-39-rhel9:latest
+    container_name: broker1
+    hostname: broker1
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker1:9092,EXTERNAL://localhost:29092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+    networks:
+      - kafka-net
+
+  broker2:
+    image: registry.redhat.io/amq-streams/kafka-39-rhel9:latest
+    container_name: broker2
+    hostname: broker2
+    depends_on:
+      - zookeeper
+    ports:
+      - "9093:9092"
+      - "29093:29092"
+    environment:
+      KAFKA_BROKER_ID: 2
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker2:9092,EXTERNAL://localhost:29093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+    networks:
+      - kafka-net
+
+  broker3:
+    image: registry.redhat.io/amq-streams/kafka-39-rhel9:latest
+    container_name: broker3
+    hostname: broker3
+    depends_on:
+      - zookeeper
+    ports:
+      - "9094:9092"
+      - "29094:29092"
+    environment:
+      KAFKA_BROKER_ID: 3
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,EXTERNAL://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://broker3:9092,EXTERNAL://localhost:29094
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+    networks:
+      - kafka-net
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    hostname: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: debezium
+      POSTGRES_PASSWORD: debezium
+      POSTGRES_DB: testdb
+    command: >
+      postgres -c wal_level=logical
+               -c max_wal_senders=4
+               -c max_replication_slots=4
+    networks:
+      - kafka-net
+
+  debezium-connect:
+    image: registry.redhat.io/amq-streams/debezium-39-rhel9:latest
+    # For upstream: debezium/connect:2.7
+    container_name: debezium-connect
+    hostname: debezium-connect
+    depends_on:
+      - broker1
+      - broker2
+      - broker3
+      - postgres
+    ports:
+      - "8083:8083"
+    environment:
+      BOOTSTRAP_SERVERS: broker1:9092,broker2:9092,broker3:9092
+      GROUP_ID: debezium-connect
+      CONFIG_STORAGE_TOPIC: connect-configs
+      OFFSET_STORAGE_TOPIC: connect-offsets
+      STATUS_STORAGE_TOPIC: connect-status
+    networks:
+      - kafka-net
+
+networks:
+  kafka-net:
+    driver: bridge

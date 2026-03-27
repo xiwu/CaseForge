@@ -1,0 +1,11 @@
+# Camel Spring Boot reproducer config
+# TODO: adjust per case requirements
+
+logging:
+  level:
+    org.apache.camel: DEBUG
+    root: INFO
+
+camel:
+  springboot:
+    main-run-controller: true

@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  artemis-primary:
+    image: registry.redhat.io/amq7/amq-broker-rhel8:latest
+    # For upstream: apache/activemq-artemis:2.37.0
+    container_name: artemis-primary
+    hostname: artemis-primary
+    ports:
+      - "61616:61616"   # CORE
+      - "8161:8161"     # Web console
+      - "5672:5672"     # AMQP
+    volumes:
+      - ./broker-primary.xml:/var/lib/artemis-instance/etc-override/broker.xml
+    environment:
+      AMQ_USER: admin
+      AMQ_PASSWORD: admin
+      AMQ_ROLE: admin
+    networks:
+      - artemis-net
+
+  artemis-dr:
+    image: registry.redhat.io/amq7/amq-broker-rhel8:latest
+    container_name: artemis-dr
+    hostname: artemis-dr
+    ports:
+      - "61617:61616"
+      - "8162:8161"
+      - "5673:5672"
+    volumes:
+      - ./broker-dr.xml:/var/lib/artemis-instance/etc-override/broker.xml
+    environment:
+      AMQ_USER: admin
+      AMQ_PASSWORD: admin
+      AMQ_ROLE: admin
+    networks:
+      - artemis-net
+
+networks:
+  artemis-net:
+    driver: bridge

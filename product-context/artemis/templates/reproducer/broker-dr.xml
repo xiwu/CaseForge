@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration xmlns="urn:activemq" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="urn:activemq /schema/artemis-configuration.xsd">
+  <core xmlns="urn:activemq:core">
+
+    <acceptors>
+      <acceptor name="artemis">tcp://0.0.0.0:61616?tcpSendBufferSize=1048576;tcpReceiveBufferSize=1048576;amqpCredits=1000;amqpLowCredits=300;amqpMinLargeMessageSize=102400;amqpDuplicateDetection=true</acceptor>
+      <acceptor name="amqp">tcp://0.0.0.0:5672?protocols=AMQP</acceptor>
+    </acceptors>
+
+    <connectors>
+      <connector name="mirror-connector">tcp://artemis-primary:61616</connector>
+    </connectors>
+
+    <!-- TODO: Adjust address-settings per case requirements -->
+    <address-settings>
+      <address-setting match="#">
+        <max-size-messages>-1</max-size-messages>
+        <max-size-bytes>-1</max-size-bytes>
+        <page-size-bytes>10M</page-size-bytes>
+        <address-full-policy>PAGE</address-full-policy>
+      </address-setting>
+    </address-settings>
+
+    <!-- TODO: Configure broker-connections for mirroring if needed -->
+    <!--
+    <broker-connections>
+      <amqp-connection uri="tcp://artemis-primary:61616" name="MirrorToPrimary">
+        <mirror/>
+      </amqp-connection>
+    </broker-connections>
+    -->
+
+    <addresses>
+      <address name="test.queue">
+        <anycast>
+          <queue name="test.queue"/>
+        </anycast>
+      </address>
+    </addresses>
+
+  </core>
+</configuration>
