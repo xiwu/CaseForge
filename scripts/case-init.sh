@@ -10,7 +10,7 @@ CASES_DIR="$(cd "$(dirname "$0")" && pwd)"
 usage() {
     echo "Usage: $0 <product> <case-number>"
     echo "  product: artemis | kafka | camel | apicurio"
-    echo "  example: $0 artemis 04325808"
+    echo "  example: $0 artemis 12345678"
     exit 1
 }
 

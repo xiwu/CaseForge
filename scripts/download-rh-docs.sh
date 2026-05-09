@@ -203,7 +203,7 @@ else
 fi
 
 # --- Step 5: Build offline-browsable tree with rewritten links ---
-DOCS_ROOT="${DOCS_ROOT:-/Users/wuxiaohui/work/cases/docs-root}"
+DOCS_ROOT="${DOCS_ROOT:-${HOME}/work/cases/docs-root}"
 TREE_DIR="${DOCS_ROOT}/en/documentation/${PRODUCT_SLUG}/${VERSION}/html-single"
 echo ""
 echo "Building offline doc tree in ${DOCS_ROOT} ..."

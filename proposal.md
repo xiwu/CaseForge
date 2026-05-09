@@ -1,8 +1,6 @@
-# CaseForge -- Hackathon Proposal
 
-**Team Name/Alias:** CaseForge
-**Team Members:** Xiaohui Wu, Zhuo Tan, Fei Yang
-**Team Lead / Primary Contact:** Xiaohui Wu -- xiwu@redhat.com
+**Project Name:** CaseForge
+**Author:** Xiaohui Wu — vicky.wuxiaohui@gmail.com
 **Agent/Solution Name:** CaseForge -- AI-Powered Support Case Engineering Agent
 
 ---

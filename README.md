@@ -114,7 +114,7 @@ export RH_SSO_PASS="your-password"
 
 | Skill / Command | Usage | What It Does |
 |---|---|---|
-| `/case-init artemis 04406960` | Command | Create case dir, download attachments, auto-analyze |
+| `/case-init artemis 12345678` | Command | Create case dir, download attachments, auto-analyze |
 | `/casework` | Skill | Analyze logs and draft customer comment |
 | `/log-parser` | Skill | Parse logs with product-specific error code knowledge |
 | `/config-validator` | Skill | Check configs against known pitfalls |
@@ -133,8 +133,6 @@ export RH_SSO_PASS="your-password"
 
 Skills are plain markdown files -- no code compilation needed. Each skill encodes domain expertise that benefits the entire team.
 
-## Team
+## Author
 
 - Xiaohui (Vicky) Wu
-- Zhuo Tan
-- Fei Yang

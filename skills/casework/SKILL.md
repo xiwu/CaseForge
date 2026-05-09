@@ -85,7 +85,7 @@ YOUR_NAME
 - Use "Would you pls check:" when asking the customer to investigate or provide info
 - Use "So my suggestions are as below:" when providing specific recommendations
 - Provide **specific values** — e.g., "set global-max-size = 6GB at least", "set -Xmx8G"
-- Reference previous cases when relevant: "similar to what was done for the USA region in case 04325808"
+- Reference previous cases when relevant: "similar to what was done for the other region in case XXXXXXXX"
 
 ### Follow-up Questions Style
 

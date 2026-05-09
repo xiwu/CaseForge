@@ -70,9 +70,9 @@ Monitor active support cases for new customer comments and attachments. When upd
 ```json
 {
   "cases": {
-    "04406960": {
+    "12345678": {
       "product": "artemis",
-      "caseDir": "/Users/wuxiaohui/work/cases/artemis/04406960",
+      "caseDir": "~/work/cases/artemis/12345678",
       "lastModifiedDate": "2026-03-25T10:30:00Z",
       "lastCheckedComments": "2026-03-25T10:30:00Z",
       "knownAttachments": ["file1.tar.gz", "file2.log"]
@@ -90,18 +90,18 @@ Time: 2026-03-25 10:45:00 UTC
 Cases checked: 5
 
 UPDATED:
-  [artemis] Case 04406960 -- 2 new comments, 1 new attachment
+  [artemis] Case 12345678 -- 2 new comments, 1 new attachment
     - Comment by customer (10:30): "We restarted the broker and..."
     - New attachment: must-gather-20260325.tar.gz (downloaded + extracted)
     - >> Casework analysis triggered, draft saved to comment-draft.md
 
-  [kafka] Case 04406708 -- 1 new comment
+  [kafka] Case 12345679 -- 1 new comment
     - Comment by customer (09:15): "We moved to RBD storage as suggested..."
     - No new attachments
 
 NO CHANGES:
-  [camel] Case 04406004
-  [artemis] Case 04408119
+  [camel] Case 12345680
+  [artemis] Case 12345681
 
 Next check in 10 minutes.
 ===
@@ -124,7 +124,7 @@ export RH_SSO_PASS="your-password"
 ### One-time check
 ```
 /case-monitor
-/case-monitor 04406960 04406708
+/case-monitor 12345678 12345679
 ```
 
 ### Continuous monitoring (recommended)
